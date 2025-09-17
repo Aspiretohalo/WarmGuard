@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.busymango.WarmGuardBack.user.mapper.UserMapper">
+
+    <resultMap id="BaseResultMap" type="com.busymango.WarmGuardBack.user.model.entity.User">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="userName" column="user_name" jdbcType="VARCHAR"/>
+        <result property="userAccount" column="user_account" jdbcType="VARCHAR"/>
+        <result property="userPassword" column="user_password" jdbcType="VARCHAR"/>
+        <result property="role" column="role" jdbcType="VARCHAR"/>
+        <result property="deleteFlag" column="delete_flag" jdbcType="TINYINT"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="deleteTime" column="delete_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id
+        ,user_name,user_account,user_password,role,delete_flag,create_time,
+        update_time,delete_time
+    </sql>
+
+    <select id="selectUserByAccount" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM user
+        WHERE user_account = #{userAccount} AND delete_flag = '0'
+    </select>
+    <select id="listUsersByIds" parameterType="java.util.List"
+            resultType="com.busymango.WarmGuardBack.user.model.entity.User">
+        SELECT id, user_name, user_account
+        FROM user
+        WHERE id IN
+        <foreach item="userId" collection="list" open="(" separator="," close=")">
+            #{userId}
+        </foreach>
+    </select>
+    <select id="getUsersById" resultType="com.busymango.WarmGuardBack.user.model.vo.UserVO" parameterType="long">
+        SELECT id, user_name, user_account
+        FROM user
+        WHERE id = #{userId, jdbcType=BIGINT}
+    </select>
+</mapper>
