@@ -193,6 +193,13 @@ const loadPersonData = async () => {
     loading.value = false
   }
 }
+/* 把 Date 格式化成 YYYY-MM-DD */
+const formatDate = (d: Date): string => {
+  const y = d.getFullYear()
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const dd = String(d.getDate()).padStart(2, '0')
+  return `${y}-${m}-${dd}`
+}
 
 const submitForm = async () => {
   if (!formRef.value) return
@@ -201,7 +208,7 @@ const submitForm = async () => {
     submitting.value = true
     try {
       /* 只要日期部分，去掉时间 */
-      const pureDate = form.birthDate.slice(0, 10)
+      const pureDate = formatDate(new Date(form.birthDate))
 
       const payload = {
         ...form,

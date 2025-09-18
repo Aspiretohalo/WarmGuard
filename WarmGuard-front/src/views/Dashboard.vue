@@ -4,6 +4,13 @@
       <h2>欢迎使用暖心守护残疾人关爱系统</h2>
       <p>为您提供专业的残疾人信息管理与服务记录</p>
     </div>
+    
+    <!-- 轮播图 -->
+    <el-carousel height="500px" class="banner-carousel" indicator-position="outside">
+      <el-carousel-item v-for="(src, idx) in bannerImgs" :key="idx">
+        <img :src="src" class="banner-img" />
+      </el-carousel-item>
+    </el-carousel>
 
     <div class="stats-row">
       <el-card class="stat-card">
@@ -89,7 +96,13 @@ import {
   getTotalRecords,
   getMonthlyRecords
 } from '@/api/dashboard'
+import banner1 from '@/assets/banner/banner1.jpg'
+import banner2 from '@/assets/banner/banner2.jpg'
+import banner3 from '@/assets/banner/banner3.jpg'
+import banner4 from '@/assets/banner/banner4.jpg'
+import banner5 from '@/assets/banner/banner5.jpg'
 
+const bannerImgs = [banner1, banner2, banner3, banner4, banner5]
 const router = useRouter()
 
 /* 统计数据 */
@@ -112,7 +125,6 @@ const loadStats = async () => {
     console.error(e.message)
   }
 }
-
 onMounted(() => loadStats())
 </script>
 
@@ -124,6 +136,22 @@ onMounted(() => loadStats())
   background: linear-gradient(135deg, #fffbf7 0%, #f9f0e6 100%);
   font-family: 'Quicksand', 'PingFang SC', sans-serif;
   animation: fadeIn .8s ease-out;
+}
+
+/* 轮播图 */
+.banner-carousel {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(255, 142, 114, .15);
+  margin-bottom: 48px;
+  animation: upIn .6s ease-out .35s backwards;
+}
+
+.banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 @keyframes fadeIn {

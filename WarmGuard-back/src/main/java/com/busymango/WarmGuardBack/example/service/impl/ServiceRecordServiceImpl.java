@@ -64,10 +64,14 @@ public class ServiceRecordServiceImpl extends ServiceImpl<ServiceRecordMapper, S
     @Override
     public Page<ServiceRecord> pageServiceRecord(ServiceRecordPageReq req) {
         LambdaQueryWrapper<ServiceRecord> wrapper = Wrappers.lambdaQuery();
-        wrapper.eq(StringUtils.isNotBlank(req.getPersonName()), ServiceRecord::getPersonName, req.getPersonName())
-                .like(StringUtils.isNotBlank(req.getServiceType()), ServiceRecord::getServiceType, req.getServiceType())
-                .like(StringUtils.isNotBlank(req.getServiceProvider()), ServiceRecord::getServiceProvider, req.getServiceProvider())
+        wrapper.like(StringUtils.isNotBlank(req.getPersonName()),
+                        ServiceRecord::getPersonName, req.getPersonName())   // 模糊查询
+                .like(StringUtils.isNotBlank(req.getServiceType()),
+                        ServiceRecord::getServiceType, req.getServiceType())
+                .like(StringUtils.isNotBlank(req.getServiceProvider()),
+                        ServiceRecord::getServiceProvider, req.getServiceProvider())
                 .orderByDesc(ServiceRecord::getServiceTime);
+
         return page(new Page<>(req.getCurrent(), req.getPageSize()), wrapper);
     }
 }

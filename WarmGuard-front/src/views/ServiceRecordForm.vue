@@ -91,7 +91,7 @@ const serviceTypes = [
 const disabledPersons = ref<any[]>([])
 
 const rules = {
-  personId: [{ required: true, message: '请选择残疾人', trigger: 'change', type: 'number' }],
+  personId: [{ required: true, message: '请选择残疾人', trigger: 'change' }],
   serviceType: [{ required: true, message: '请选择服务类型', trigger: 'change' }],
   serviceContent: [
     { required: true, message: '请输入服务内容', trigger: 'blur' },
@@ -145,7 +145,7 @@ const submitForm = async () => {
       const payload = {
         ...form,
         personId: form.personId!,
-        serviceTime: form.serviceTime + ' 00:00:00' // 后端要完整时间
+        serviceTime: new Date(form.serviceTime).toISOString().slice(0, 19)
       }
       if (isEdit.value) {
         await updateServiceRecord({ ...payload, id: route.params.id as string })

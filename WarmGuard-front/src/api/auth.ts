@@ -14,5 +14,5 @@ export interface LoginResult {
 /** 登录 */
 export async function login(payload: LoginParams) {
   const { data } = await myAxios.post('/user/login', payload)
-  return data.data
+  return data
 }

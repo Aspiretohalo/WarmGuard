@@ -61,8 +61,8 @@
 
       <div class="pagination">
         <el-pagination v-model:current-page="pagination.current" v-model:page-size="pagination.size"
-          :page-sizes="[10, 20, 50, 100]" :total="pagination.total" layout="total, sizes, prev, pager, next, jumper"
-          @size-change="handleSearch" @current-change="handleSearch" />
+          :page-sizes="[10, 20, 50, 100]" :total="Number(pagination.total)" layout="total, sizes, prev, pager, next, jumper"
+          @size-change="handleSizeChange" @current-change="handlePageChange" />
       </div>
     </div>
   </div>
@@ -118,6 +118,22 @@ const loadData = async () => {
   }
 }
 
+// 翻页 → 保持当前页码，只拉数据
+const handlePageChange = (page: number) => {
+  pagination.current = page
+  console.log('翻页 → 保持当前页码，只拉数据', pagination.current);
+  
+  loadData()
+}
+
+// 改每页条数 → 回到第一页再拉数据
+const handleSizeChange = (size: number) => {
+  pagination.size = size
+  pagination.current = 1   // 条数变了，回到第一页
+  loadData()
+}
+
+// 搜索 → 回到第一页再拉数据
 const handleSearch = () => {
   pagination.current = 1
   loadData()
